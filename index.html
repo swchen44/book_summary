@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Book Club — 軟體工程師讀書會</title>
+<style>
+:root {
+  --bg: #0a0c10;
+  --bg2: #12151c;
+  --bg3: #1a1e2a;
+  --text: #e2e4e9;
+  --text2: #9ca3b0;
+  --text3: #6b7280;
+  --accent: #f59e0b;
+  --accent-bg: rgba(245,158,11,.06);
+  --blue: #60a5fa;
+  --green: #34d399;
+  --purple: #a78bfa;
+  --border: #1e2231;
+  --r: 16px;
+  --zh: "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+}
+* { margin:0; padding:0; box-sizing:border-box }
+html { font-size:16px }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--zh);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+}
+
+/* ── Hero ── */
+.hero {
+  text-align: center;
+  padding: 80px 24px 56px;
+  max-width: 720px;
+  margin: 0 auto;
+}
+.hero-badge {
+  display: inline-block;
+  padding: 5px 16px;
+  background: var(--accent-bg);
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 20px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-bottom: 24px;
+}
+.hero h1 {
+  font-size: 44px;
+  font-weight: 800;
+  line-height: 1.2;
+  margin-bottom: 12px;
+}
+.hero h1 span { color: var(--accent); }
+.hero p {
+  font-size: 16px;
+  color: var(--text2);
+  max-width: 520px;
+  margin: 0 auto;
+  line-height: 1.8;
+}
+
+/* ── Grid ── */
+.shelf {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 24px 80px;
+}
+.shelf-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text3);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+  padding-left: 4px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+/* ── Book Card ── */
+.book-card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  overflow: hidden;
+  transition: transform .2s, border-color .2s, box-shadow .2s;
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+}
+.book-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent);
+  box-shadow: 0 12px 40px rgba(245,158,11,.08);
+}
+.card-cover {
+  height: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+.card-cover .cover-emoji {
+  font-size: 64px;
+  filter: grayscale(.2);
+}
+.card-cover.think-again {
+  background: linear-gradient(135deg, #1a1520 0%, #2d1f0e 100%);
+}
+.card-cover.underlying {
+  background: linear-gradient(135deg, #0f1a20 0%, #0e1a2d 100%);
+}
+.card-cover.placeholder {
+  background: var(--bg3);
+}
+.card-cover .cover-tag {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  padding: 3px 10px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 600;
+}
+.tag-ready { background: rgba(52,211,153,.15); color: var(--green); }
+.tag-soon { background: rgba(96,165,250,.12); color: var(--blue); }
+.tag-plan { background: rgba(107,114,128,.15); color: var(--text3); }
+
+.card-body {
+  padding: 20px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.card-body h3 {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 4px;
+  line-height: 1.4;
+}
+.card-body .card-sub {
+  font-size: 13px;
+  color: var(--accent);
+  margin-bottom: 10px;
+  font-weight: 500;
+}
+.card-body .card-desc {
+  font-size: 13px;
+  color: var(--text2);
+  line-height: 1.7;
+  flex: 1;
+}
+.card-body .card-meta {
+  margin-top: 14px;
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.card-body .meta-chip {
+  font-size: 11px;
+  padding: 3px 10px;
+  border-radius: 6px;
+  background: var(--bg3);
+  color: var(--text3);
+}
+
+/* ── Footer ── */
+.footer {
+  text-align: center;
+  padding: 32px 24px 48px;
+  color: var(--text3);
+  font-size: 12px;
+  border-top: 1px solid var(--border);
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+/* ── Responsive ── */
+@media (max-width: 600px) {
+  .hero { padding: 56px 16px 40px; }
+  .hero h1 { font-size: 32px; }
+  .shelf { padding: 0 16px 60px; }
+  .grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-badge">Software Engineers Book Club</div>
+  <h1>讀書會<span>書架</span></h1>
+  <p>軟體工程師團隊的讀書會資源。每本書都有全文閱讀、章節摘要、工程師視角分析、Takeaway 和金句。</p>
+</header>
+
+<main class="shelf">
+  <div class="shelf-label">所有書籍</div>
+  <div class="grid">
+
+    <!-- 逆思維 -->
+    <a class="book-card" href="逆思維/">
+      <div class="card-cover think-again">
+        <span class="cover-emoji">&#x1F504;</span>
+        <span class="cover-tag tag-ready">已完成</span>
+      </div>
+      <div class="card-body">
+        <h3>逆思維</h3>
+        <div class="card-sub">Think Again — Adam Grant</div>
+        <div class="card-desc">
+          重新思考你以為你知道的一切。像科學家一樣思考、自信的謙遜、建設性衝突、建立學習文化。
+        </div>
+        <div class="card-meta">
+          <span class="meta-chip">11 章 + 序言/後記</span>
+          <span class="meta-chip">72 張圖</span>
+          <span class="meta-chip">全文收錄</span>
+        </div>
+      </div>
+    </a>
+
+    <!-- 底層邏輯 -->
+    <a class="book-card" href="底層邏輯/" style="pointer-events:none;opacity:.6">
+      <div class="card-cover underlying">
+        <span class="cover-emoji">&#x1F9E9;</span>
+        <span class="cover-tag tag-soon">製作中</span>
+      </div>
+      <div class="card-body">
+        <h3>底層邏輯</h3>
+        <div class="card-sub">看清這個世界的底牌 — 劉潤</div>
+        <div class="card-desc">
+          用數學、邏輯和系統思維拆解商業與人生問題。涵蓋對錯觀、複利思維、機率思維、系統思維等核心概念。
+        </div>
+        <div class="card-meta">
+          <span class="meta-chip">5 大部分 / 40+ 章</span>
+          <span class="meta-chip">58 張圖</span>
+          <span class="meta-chip">待製作</span>
+        </div>
+      </div>
+    </a>
+
+    <!-- Placeholder for future -->
+    <div class="book-card" style="pointer-events:none;opacity:.35">
+      <div class="card-cover placeholder">
+        <span class="cover-emoji">&#x1F4DA;</span>
+        <span class="cover-tag tag-plan">待定</span>
+      </div>
+      <div class="card-body">
+        <h3>下一本書</h3>
+        <div class="card-sub">Coming Soon</div>
+        <div class="card-desc">
+          歡迎讀書會成員提議下一本要讀的書。
+        </div>
+        <div class="card-meta">
+          <span class="meta-chip">待選書</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<footer class="footer">
+  Software Engineers Book Club &middot; Hosted on GitHub Pages
+</footer>
+
+</body>
+</html>

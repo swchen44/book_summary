@@ -1,0 +1,12 @@
+# Large JSON data files (Kobo extraction batches)
+batch-*.json
+di_ceng_*.json
+
+# Kobo extraction screenshots
+kobo-*.png
+
+# macOS
+.DS_Store
+
+# Extraction docs
+KOBO-EXTRACTION-AGENT-BROWSER.md

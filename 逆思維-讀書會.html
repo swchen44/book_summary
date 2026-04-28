@@ -1,0 +1,1595 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>逆思維 Think Again — 軟體工程師讀書會</title>
+<style>
+:root {
+  --bg: #0f1117;
+  --bg-card: #1a1d27;
+  --bg-card-alt: #1e2230;
+  --bg-nav: #141720;
+  --text: #e2e4e9;
+  --text-secondary: #9ca3b0;
+  --text-muted: #6b7280;
+  --accent: #f59e0b;
+  --accent-dim: #b45309;
+  --accent-bg: rgba(245, 158, 11, 0.08);
+  --blue: #60a5fa;
+  --green: #34d399;
+  --purple: #a78bfa;
+  --red: #f87171;
+  --border: #2a2d3a;
+  --radius: 12px;
+  --max-w: 760px;
+  --font-zh: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Hiragino Sans", sans-serif;
+  --font-en: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", "Fira Code", "SF Mono", monospace;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-zh);
+  line-height: 1.85;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* NAV SIDEBAR */
+.sidebar {
+  position: fixed; top: 0; left: 0;
+  width: 280px; height: 100vh;
+  background: var(--bg-nav);
+  border-right: 1px solid var(--border);
+  overflow-y: auto; z-index: 100;
+  padding: 24px 0;
+  transition: transform 0.3s ease;
+}
+.sidebar-title {
+  padding: 0 20px 16px;
+  font-size: 14px; font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 8px;
+}
+.nav-group-label {
+  padding: 12px 20px 4px;
+  font-size: 11px; color: var(--text-muted);
+  font-weight: 600; letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.nav-link {
+  display: block; padding: 8px 20px;
+  color: var(--text-secondary); text-decoration: none;
+  font-size: 13px; line-height: 1.5;
+  border-left: 3px solid transparent;
+  transition: all 0.2s;
+}
+.nav-link:hover { color: var(--text); background: rgba(255,255,255,0.03); }
+.nav-link.active {
+  color: var(--accent); border-left-color: var(--accent);
+  background: var(--accent-bg);
+}
+
+/* HAMBURGER */
+.hamburger {
+  display: none; position: fixed; top: 16px; left: 16px;
+  z-index: 200; width: 44px; height: 44px;
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: 8px; cursor: pointer;
+  align-items: center; justify-content: center;
+}
+.hamburger span {
+  display: block; width: 20px; height: 2px;
+  background: var(--text); margin: 3px auto;
+  transition: 0.3s;
+}
+
+/* MAIN */
+.main {
+  margin-left: 280px;
+  padding: 0 24px 120px;
+}
+
+/* HERO */
+.hero {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 80px 0 60px;
+  text-align: center;
+}
+.hero-label {
+  display: inline-block; padding: 6px 16px;
+  background: var(--accent-bg);
+  color: var(--accent); font-size: 13px; font-weight: 600;
+  border-radius: 20px; margin-bottom: 24px;
+  letter-spacing: 1px;
+}
+.hero h1 {
+  font-size: 42px; font-weight: 800;
+  line-height: 1.25; margin-bottom: 8px;
+}
+.hero h1 span { color: var(--accent); }
+.hero .subtitle {
+  font-size: 20px; color: var(--text-secondary);
+  margin-bottom: 32px;
+}
+.hero .meta {
+  font-size: 14px; color: var(--text-muted);
+  line-height: 1.8;
+}
+.hero .meta strong { color: var(--text-secondary); }
+.divider {
+  max-width: var(--max-w); margin: 0 auto;
+  border: none; border-top: 1px solid var(--border);
+}
+
+/* CHAPTER SECTION */
+.chapter {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 72px 0 0;
+}
+.chapter-num {
+  font-size: 13px; font-weight: 700;
+  color: var(--accent); letter-spacing: 2px;
+  text-transform: uppercase; margin-bottom: 8px;
+}
+.chapter h2 {
+  font-size: 28px; font-weight: 700;
+  line-height: 1.4; margin-bottom: 16px;
+}
+.chapter-epigraph {
+  font-style: italic; color: var(--text-secondary);
+  border-left: 3px solid var(--accent-dim);
+  padding: 12px 20px; margin-bottom: 32px;
+  background: var(--accent-bg); border-radius: 0 var(--radius) var(--radius) 0;
+  font-size: 15px;
+}
+.chapter-epigraph .author {
+  display: block; font-style: normal;
+  color: var(--text-muted); font-size: 13px;
+  margin-top: 8px;
+}
+
+/* CARDS */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px; margin-bottom: 24px;
+}
+.card-header {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 16px;
+}
+.card-icon {
+  width: 32px; height: 32px; border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px;
+}
+.card-icon.summary { background: rgba(96,165,250,0.15); }
+.card-icon.engineer { background: rgba(167,139,250,0.15); }
+.card-icon.takeaway { background: rgba(52,211,153,0.15); }
+.card-icon.quote { background: rgba(248,113,113,0.15); }
+.card-label {
+  font-size: 14px; font-weight: 700;
+  letter-spacing: 0.5px;
+}
+.card-label.summary { color: var(--blue); }
+.card-label.engineer { color: var(--purple); }
+.card-label.takeaway { color: var(--green); }
+.card-label.quote { color: var(--red); }
+
+.card ul { padding-left: 20px; }
+.card li {
+  margin-bottom: 8px; color: var(--text);
+  font-size: 15px; line-height: 1.75;
+}
+.card li::marker { color: var(--text-muted); }
+.card p { font-size: 15px; line-height: 1.8; color: var(--text); margin-bottom: 12px; }
+.card p:last-child { margin-bottom: 0; }
+
+/* SOURCE TEXT ACCORDION inside summary bullets */
+.src-accordion {
+  margin-top: 10px; margin-bottom: 4px;
+}
+.src-accordion summary {
+  display: flex; align-items: center; gap: 6px;
+  font-size: 12px; color: var(--blue);
+  cursor: pointer; padding: 5px 10px;
+  background: rgba(96,165,250,0.06);
+  border: 1px solid rgba(96,165,250,0.15);
+  border-radius: 6px; list-style: none;
+  transition: background 0.2s;
+  user-select: none;
+}
+.src-accordion summary::-webkit-details-marker { display: none; }
+.src-accordion summary::before {
+  content: "▸"; font-size: 10px; color: var(--blue);
+  transition: transform 0.2s;
+  display: inline-block;
+}
+.src-accordion[open] summary::before { transform: rotate(90deg); }
+.src-accordion summary:hover { background: rgba(96,165,250,0.12); }
+.src-accordion .src-body {
+  margin-top: 10px; padding: 16px 18px;
+  background: var(--bg-card-alt);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 14px; line-height: 1.9;
+  color: var(--text-secondary);
+}
+.src-body p { font-size: 14px; line-height: 1.9; color: var(--text-secondary); margin-bottom: 12px; }
+.src-body p:last-child { margin-bottom: 0; }
+.src-body .hl {
+  background: rgba(245,158,11,0.15);
+  color: var(--accent);
+  padding: 1px 4px; border-radius: 3px;
+  font-weight: 500;
+}
+.src-body .hl-blue {
+  background: rgba(96,165,250,0.12);
+  color: var(--blue);
+  padding: 1px 4px; border-radius: 3px;
+}
+.src-body .hl-green {
+  background: rgba(52,211,153,0.12);
+  color: var(--green);
+  padding: 1px 4px; border-radius: 3px;
+}
+.src-body .hl-purple {
+  background: rgba(167,139,250,0.12);
+  color: var(--purple);
+  padding: 1px 4px; border-radius: 3px;
+}
+.src-body .key-sentence {
+  border-left: 3px solid var(--accent);
+  padding-left: 14px; margin: 12px 0;
+  color: var(--text); font-weight: 500;
+}
+.src-body img {
+  max-width: 100%; border-radius: 6px;
+  margin: 12px 0; border: 1px solid var(--border);
+}
+
+.engineer-text {
+  font-size: 14px; line-height: 1.8;
+  color: var(--text-secondary);
+  background: rgba(167,139,250,0.05);
+  border-radius: 8px; padding: 16px;
+}
+.engineer-text code {
+  font-family: var(--font-mono);
+  background: rgba(167,139,250,0.12);
+  color: var(--purple); padding: 2px 6px;
+  border-radius: 4px; font-size: 13px;
+}
+
+/* QUOTE BLOCK */
+.quote-block {
+  position: relative; padding: 20px 24px;
+  margin-bottom: 12px;
+}
+.quote-block::before {
+  content: "\201C"; position: absolute;
+  top: -8px; left: 4px;
+  font-size: 48px; color: var(--accent-dim);
+  font-family: Georgia, serif; line-height: 1;
+}
+.quote-block p {
+  font-size: 16px; font-weight: 500;
+  line-height: 1.8; color: var(--text);
+  padding-left: 8px;
+}
+.quote-block .q-author {
+  font-size: 13px; color: var(--text-muted);
+  margin-top: 8px; padding-left: 8px;
+}
+
+/* EXPANDABLE FULL TEXT */
+.full-text-toggle {
+  display: flex; align-items: center; gap: 8px;
+  background: var(--bg-card-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 20px; cursor: pointer;
+  color: var(--text-secondary); font-size: 14px;
+  width: 100%; text-align: left; margin-bottom: 24px;
+  transition: background 0.2s;
+}
+.full-text-toggle:hover { background: var(--bg-card); }
+.full-text-toggle .arrow {
+  transition: transform 0.3s; font-size: 12px;
+}
+.full-text-toggle.open .arrow { transform: rotate(90deg); }
+.full-text-content {
+  display: none; background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 32px; margin-bottom: 24px; margin-top: -16px;
+}
+.full-text-content.show { display: block; }
+.full-text-content p {
+  font-size: 15px; line-height: 1.9;
+  margin-bottom: 16px; color: var(--text);
+}
+.full-text-content h3 {
+  font-size: 18px; font-weight: 700;
+  color: var(--accent); margin: 32px 0 16px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+.full-text-content h3:first-child { margin-top: 0; }
+.full-text-content img {
+  max-width: 100%; border-radius: 8px;
+  margin: 16px 0; border: 1px solid var(--border);
+}
+.full-text-content strong { color: var(--accent); font-weight: 600; }
+.full-text-content em { color: var(--text-secondary); }
+
+/* FOOTER SECTION */
+.footer-section {
+  max-width: var(--max-w); margin: 80px auto 0;
+  padding: 48px 0; border-top: 1px solid var(--border);
+}
+.footer-section h2 {
+  font-size: 24px; margin-bottom: 24px;
+  color: var(--accent);
+}
+.discussion-list {
+  list-style: none; padding: 0;
+}
+.discussion-list li {
+  padding: 12px 16px; margin-bottom: 8px;
+  background: var(--bg-card); border-radius: 8px;
+  border-left: 3px solid var(--accent);
+  font-size: 15px; color: var(--text);
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .sidebar { transform: translateX(-100%); }
+  .sidebar.open { transform: translateX(0); }
+  .hamburger { display: flex; }
+  .main { margin-left: 0; }
+  .hero h1 { font-size: 32px; }
+  .chapter h2 { font-size: 24px; }
+}
+@media (max-width: 600px) {
+  .main { padding: 0 16px 80px; }
+  .hero { padding: 72px 0 40px; }
+  .card { padding: 20px; }
+}
+
+/* SCROLLBAR */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+</style>
+</head>
+<body>
+
+<!-- HAMBURGER -->
+<button class="hamburger" onclick="document.querySelector('.sidebar').classList.toggle('open')" aria-label="Toggle menu">
+  <span></span><span></span><span></span>
+</button>
+
+<!-- SIDEBAR -->
+<nav class="sidebar">
+  <div class="sidebar-title">逆思維 讀書會</div>
+  <div class="nav-group-label">開場</div>
+  <a class="nav-link" href="#preface">序言 — 重新思考的力量</a>
+  <div class="nav-group-label">第一部：個人重新思考</div>
+  <a class="nav-link" href="#ch01">01 傳教士、檢察官、政治人物及科學家</a>
+  <a class="nav-link" href="#ch02">02 紙上談兵及冒牌貨</a>
+  <a class="nav-link" href="#ch03">03 想法有誤的喜悅</a>
+  <a class="nav-link" href="#ch04">04 正向吵架俱樂部</a>
+  <div class="nav-group-label">第二部：影響他人</div>
+  <a class="nav-link" href="#ch05">05 與敵人共舞</a>
+  <a class="nav-link" href="#ch06">06 棒球場上的仇恨</a>
+  <a class="nav-link" href="#ch07">07 疫苗溝通者及溫和的質問者</a>
+  <div class="nav-group-label">第三部：集體學習</div>
+  <a class="nav-link" href="#ch08">08 劍拔弩張的對話</a>
+  <a class="nav-link" href="#ch09">09 重寫教科書</a>
+  <a class="nav-link" href="#ch10">10 建立職場學習文化</a>
+  <a class="nav-link" href="#ch11">11 逃離狹窄視野</a>
+  <div class="nav-group-label">結語</div>
+  <a class="nav-link" href="#epilogue">後記 — 帶來影響力的行動</a>
+  <a class="nav-link" href="#discussion">讀書會討論問題</a>
+</nav>
+
+<!-- MAIN CONTENT -->
+<div class="main">
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-label">Software Engineers Book Club</div>
+  <h1>逆思維 <span>Think Again</span></h1>
+  <p class="subtitle">重新思考你以為你知道的一切</p>
+  <p class="meta">
+    <strong>作者</strong> Adam Grant<br>
+    <strong>讀書會適用</strong> 軟體工程師團隊 — 結合書本內容與工作經驗<br>
+    <strong>核心主題</strong> 像科學家一樣思考、自信的謙遜、建設性衝突、學習文化
+  </p>
+</header>
+<hr class="divider">
+
+<!-- ========== 序言 ========== -->
+<section class="chapter" id="preface">
+  <div class="chapter-num">序言</div>
+  <h2>重新思考的力量</h2>
+  <div class="chapter-epigraph">
+    在動盪不安的世界裡，更重要的或許是另一組認知技能：再思考及反學習的能力。
+    <span class="author">— Adam Grant</span>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon summary">📋</div>
+      <div class="card-label summary">本章摘要</div>
+    </div>
+    <ul>
+      <li>1949 年曼恩峽谷大火中，消防隊長道奇靠「逃生火」的創新思維存活，而 12 名隊員因無法重新思考而喪生
+        <details class="src-accordion"><summary>展開原文段落</summary><div class="src-body">
+          <p>一九四九年八月分的一個炙熱午後，這群空降消防員在曼恩峽谷頂端的附近降落。大火隔著峽谷清晰可見，他們沿著坡地而下，往密蘇里河的方向前進。</p>
+          <p>此時道奇做了一件令組員大惑不解的事。他並未設法逃離大火，而是停下腳步，俯身彎腰。他掏出了火柴盒，開始點燃火柴，然後扔進草叢裡。</p>
+          <p class="key-sentence">那些空降消防員不明白的是，道奇設計出一個求生策略：<span class="hl">他打造了一場逃生火</span>。他把前面的草叢燒光，清空了野火延燒的供給。</p>
+          <p>道奇不是因為思考較慢而倖存。他活著離開是多虧了他擁有<span class="hl">更快重新思考情況的能力</span>。十二名消防員之所以送了命，因為道奇的舉動對他們來說不合理。他們無法及時重新思考自己的臆測。</p>
+        </div></details>
+      </li>
+      <li>人類傾向「抓住並凍結」——我們更新衣物和手機，卻緊抓著 1995 年的觀念不放
+        <details class="src-accordion"><summary>展開原文段落</summary><div class="src-body">
+          <p>重新思考在我們生活中的每個面向都不是件難事。說到我們的所有物時，我們會樂於更新。當我們的衣物過時了，我們會汰舊換新；當廚房趕不上流行，我們會重新裝潢。</p>
+          <p class="key-sentence">然而，如果說到我們的知識和看法，我們傾向於堅持己見。心理學家把它稱為<span class="hl">抓住（seizing）及凍結（freezing）</span>。我們喜歡確信的自在勝過懷疑的不自在，而且我們會在堅定信念之後不再更動。</p>
+          <p><span class="hl-blue">我們會嘲笑別人還在使用Windows 95，然而我們卻對自己在一九九五年就形成的看法緊抓不放。</span>我們聆聽那些使我們感覺良好的觀點，而不是讓我們更努力思考的想法。</p>
+        </div></details>
+      </li>
+      <li>第一直覺謬誤：考試中修改答案的學生，成績通常會提升，但大多數人不敢改
+        <details class="src-accordion"><summary>展開原文段落</summary><div class="src-body">
+          <p>大約有四分之三的學生確信修改答案會導致扣分。一家大規模的測試準備公司卡普蘭曾提醒學生，「假如你決定變更答案，千萬要謹慎行事。」</p>
+          <p class="key-sentence">有三位心理學家針對三十三份研究進行一項全面審查，發現在每一份研究中，<span class="hl">大部分的答案修訂都是從錯的改成對的</span>。這個現象就是眾所周知的<span class="hl">第一直覺謬誤</span>。</p>
+          <p>我們不只對於重新思考答案心生猶豫，我們也對「重新思考」本身感到遲疑。部分的問題在於<span class="hl-purple">認知惰性</span>。有些心理學家指出，我們是心理吝嗇者：我們經常偏好輕鬆維持舊觀點，而非辛苦掌握新觀點。</p>
+        </div></details>
+      </li>
+      <li>本書三大主軸：(1) 開啟自己的思維 (2) 鼓勵他人重新思考 (3) 打造終身學習社群
+        <details class="src-accordion"><summary>展開原文段落</summary><div class="src-body">
+          <p>我寫這本書的目的，是探索「重新思考」如何發生。<span class="hl">第一部分</span>聚焦在開啟我們自己的思維。<span class="hl">第二部分</span>，檢視我們如何能鼓勵他人重新思考。<span class="hl">第三部分</span>，是探討我們能如何打造「終生學習者社群」。</p>
+          <p class="key-sentence">本書關注的是「重新思考」的價值。探討救了道奇一命的那種<span class="hl">心智彈性</span>，了解他如何在失敗之處獲得成功，並在別人身上也激發出相同的機敏。</p>
+        </div></details>
+      </li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon engineer">🔧</div>
+      <div class="card-label engineer">工程師視角</div>
+    </div>
+    <div class="engineer-text">
+      <p>消防員緊抓工具不放的故事，就像我們在專案中緊抓「最初的技術選型」不放。當 <code>legacy code</code> 明顯已不適用，團隊卻因為沉沒成本和身份認同（「我們是 X 框架的團隊」）而拒絕遷移。道奇的逃生火 = 快速 <code>spike</code> 驗證全新方案，而不是在燃燒的舊架構上死磕。</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon takeaway">💡</div>
+      <div class="card-label takeaway">Takeaway</div>
+    </div>
+    <ul>
+      <li>定期檢視你「攜帶的工具」——哪些技術假設、流程慣例已經變成你的「笨重背包」？</li>
+      <li>重新思考不需要天才——大多數時候，只要你願意放下手中的工具就夠了</li>
+      <li>「重新思考」的能力可能比「思考」本身更重要</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon quote">💬</div>
+      <div class="card-label quote">金句</div>
+    </div>
+    <div class="quote-block">
+      <p>我們嘲笑別人還在使用 Windows 95，然而我們卻對自己在一九九五年就形成的看法緊抓不放。</p>
+    </div>
+    <div class="quote-block">
+      <p>重新評估失敗的不是青蛙，是我們。我們聽到這個故事，認為這是真的之後，就很少會費心去質疑它了。</p>
+    </div>
+  </div>
+</section>
+<hr class="divider">
+
+<!-- ========== CH01 ========== -->
+<section class="chapter" id="ch01">
+  <div class="chapter-num">Chapter 01</div>
+  <h2>傳教士、檢察官、政治人物及科學家走進你的心裡</h2>
+  <div class="chapter-epigraph">
+    進步少不了改變；那些改變不了自己心態的人，什麼也無法改變。
+    <span class="author">— 蕭伯納 George Bernard Shaw</span>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon summary">📋</div>
+      <div class="card-label summary">本章摘要</div>
+    </div>
+    <ul>
+      <li>黑莓機發明者麥克．拉薩里迪斯以科學家思維崛起，卻以傳教士/檢察官思維衰落——拒絕重新思考瀏覽器和觸控螢幕的重要性
+        <details class="src-accordion"><summary>展開原文段落</summary><div class="src-body">
+          <p>截至二○○九年夏天為止，黑莓機占了將近一半的美國智慧型手機市場。但是到了二○一四年，它的市占率暴跌，剩下不到1％。</p>
+          <p>當iPhone在市場上一飛沖天，麥克仍堅持相信讓黑莓機在過去掀起熱潮的那些特色。早在一九九七年，他的頂尖工程師之一便想要添加網路瀏覽器，但是<span class="hl">麥克告訴他專注在email上即可</span>。</p>
+          <p class="key-sentence">假如黑莓機的興起大部分是由於他運用工程師的<span class="hl-green">科學思考</span>而帶來成功，那麼它的沒落在許多方面都是出自他運用執行長的<span class="hl">重新思考方式而導致失敗</span>。</p>
+        </div></details>
+      </li>
+      <li>四種心智模式：傳教士（宣揚信念）、檢察官（證明別人錯）、政治人物（拉票）、科學家（測試假設）
+        <details class="src-accordion"><summary>展開原文段落</summary><div class="src-body">
+          <p>當我們的神聖信念處於危險中，我們會進入<span class="hl">傳教士模式</span>：我們會布道，保護並宣揚我們的理想。當我們在別人的論據看到瑕疵時，我們會進入<span class="hl">檢察官模式</span>：我們列舉理由來證明別人是錯的。我們在尋求贏得群眾支持時，會轉換到<span class="hl">政治人物模式</span>：我們爭取遊說選民的認同。</p>
+          <p class="key-sentence">當我們在尋找真相時，會進入<span class="hl-green">科學家模式</span>：我們進行實驗以測試假設並發掘知識。科學工具並非保留給那些身穿白袍、手持燒杯的人。</p>
+        </div></details>
+      </li>
+      <li>義大利新創實驗：受訓用科學家思維的團隊，獲利是對照組的 40 倍，策略轉向頻率高出兩倍以上
+        <details class="src-accordion"><summary>展開原文段落</summary><div class="src-body">
+          <p>有一百多名義大利新創企業創辦人被隨機分配到「科學思考」組或控制組。從科學觀點來看，他們的策略是一個理論，顧客訪談幫助他們建立假設，而他們的最小可行性產品及原型是測試這些假設的實驗。</p>
+          <p class="key-sentence">在接下來的一年裡，控制組的新創企業平均獲利不到三百美元，科學思考組的新創企業<span class="hl">平均獲利超過一萬兩千美元</span>。控制組的企業家傾向於堅守原本的策略及產品，而那些受到教導要像科學家思考的企業家，<span class="hl">策略轉向的頻率比平時多出不止一倍</span>。</p>
+        </div></details>
+      </li>
+      <li>重新思考循環：智識謙遜 → 懷疑 → 好奇 → 發現 → 謙遜（正向循環）
+        <details class="src-accordion"><summary>展開原文段落</summary><div class="src-body">
+          <p class="key-sentence">它始於<span class="hl">智識謙遜</span>，也就是知道我們不知道什麼。辨識出自己的短處開啟了通往<span class="hl">懷疑</span>的大門。當我們質疑自己現有的了解，我們便對於自己錯失的資訊感到<span class="hl">好奇</span>。那種搜尋會為你帶來<span class="hl">新發現</span>，並且由於進一步證實我們還有多少要學習的，於是讓我們保持<span class="hl">謙遜</span>的態度。</p>
+          <p>如果知識是力量，<span class="hl-blue">知道我們不知道什麼則是智慧</span>。</p>
+        </div></details>
+      </li>
+      <li>確認偏誤和期許偏誤讓聰明人更難重新思考——越聰明，越擅長為錯誤辯護
+        <details class="src-accordion"><summary>展開原文段落</summary><div class="src-body">
+          <p>在心理學上至少有兩種偏誤會驅動這種模式，其中一種是<span class="hl-purple">確認偏誤（confirmation bias）</span>：看見我們期待看到的；另一種是<span class="hl-purple">期許偏誤（desirability bias）</span>：看見我們想要看到的。</p>
+          <p class="key-sentence">我最愛的偏誤是「<span class="hl">我沒有偏見</span>」的偏誤，也就是大家相信自己比他人更客觀。結果是聰明人更可能落入這個陷阱，越聰明的人越難看到自己的局限性，<span class="hl">擅長思考會讓你更難以重新思考</span>。</p>
+        </div></details>
+      </li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon engineer">🔧</div>
+      <div class="card-label engineer">工程師視角</div>
+    </div>
+    <div class="engineer-text">
+      <p>黑莓機的故事是技術領域最經典的教訓：<code>confirmation bias</code> 讓技術領導者只看到支持自己架構的證據。在 code review 中，「傳教士模式」= 死守自己的實作方式；「檢察官模式」= 專挑別人 PR 的毛病。真正的進步來自「科學家模式」——把每個技術決策當假設，用 A/B test、metrics、user feedback 來驗證，願意在數據面前改變方向（pivot）。</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon takeaway">💡</div>
+      <div class="card-label takeaway">Takeaway</div>
+    </div>
+    <ul>
+      <li>下次技術討論時，問自己：我現在是在「宣教」還是在「做實驗」？</li>
+      <li>把策略當理論、把顧客訪談當假設、把 MVP 當實驗——這就是科學家模式</li>
+      <li>「我沒有偏見」的偏誤：越聰明的人越看不到自己的局限</li>
+      <li>如果知識是力量，知道我們不知道什麼則是智慧</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon quote">💬</div>
+      <div class="card-label quote">金句</div>
+    </div>
+    <div class="quote-block">
+      <p>我開始認為果斷的評價過高了……不過我保留改變心意的權利。</p>
+    </div>
+    <div class="quote-block">
+      <p>為了懲罰我鄙視權威，命運讓我本人成了權威。有時甚至最偉大的科學家也需要更像科學家一樣地思考。</p>
+      <span class="q-author">— 愛因斯坦</span>
+    </div>
+  </div>
+</section>
+<hr class="divider">
+
+<!-- ========== CH02 ========== -->
+<section class="chapter" id="ch02">
+  <div class="chapter-num">Chapter 02</div>
+  <h2>紙上談兵及冒牌貨：找出信心的甜蜜點</h2>
+  <div class="chapter-epigraph">
+    無知比知識更常招來自信。
+    <span class="author">— 達爾文 Charles Darwin</span>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon summary">📋</div>
+      <div class="card-label summary">本章摘要</div>
+    </div>
+    <ul>
+      <li>安通症候群：失明卻不知道自己失明——我們在知識和能力上也有類似的盲點
+        <details class="src-accordion"><summary>展開原文段落</summary><div class="src-body">
+          <p>「這真的太驚人了，」安通寫道：「<span class="hl">病患並未注意到她先是失去了大部分的視力，後來甚至根本看不見了……她在心理上對自己的失明視而不見。</span>」</p>
+          <p class="key-sentence">我們在自己的知識及看法上都有盲點，壞消息是，它們可能會導致我們<span class="hl">對自己的盲目視而不見</span>，讓我們對自己的判斷產生錯誤的信心，阻止我們重新思考。</p>
+        </div></details>
+      </li>
+      <li>達克效應（Dunning-Kruger Effect）：能力最差的人最容易過度自信，因為他們缺乏判斷自己能力的元認知
+        <details class="src-accordion"><summary>展開原文段落</summary><div class="src-body">
+          <p>在原始的達寧—克魯格研究中，在邏輯推理、文法及幽默感測驗得到最低分的人，對自己的能力感到最自豪。平均來說，<span class="hl">他們相信自己比62％的同儕表現更好，不過實際上，他們的表現只贏過12％的同儕</span>。</p>
+          <p class="key-sentence">有一種比較不明顯的力量蒙蔽了我們的能力視野：對<span class="hl-purple">後設認知能力</span>，也就是去思考我們的想法的能力，造成了缺損。缺乏勝任的能力會使得我們對自己的不勝任視而不見。</p>
+        </div></details>
+      </li>
+      <li>冰島總統選舉：過度自信的前央行總裁 vs. 有冒牌者症候群的哈菈——後者的自我懷疑反而成為優勢
+        <details class="src-accordion"><summary>展開原文段落</summary><div class="src-body">
+          <p>哈菈的第一個想法是，我憑什麼當總統呢？她曾協助開辦一間大學，然後共同創辦了一家投資公司。即便有了這樣的成績，她並不覺得自己準備當總統。</p>
+          <p class="key-sentence">「冒牌者症候群總是讓我時刻警惕及成長，因為<span class="hl">我從來不認為我無所不知</span>，」哈菈深思地說，聽起來比較像科學家，而非政治人物。不確定性促使我們提出問題，吸收新知，也保護我們不受達克效應的影響。</p>
+        </div></details>
+      </li>
+      <li>自信的謙遜（Confident Humility）= 對自己有信心 + 承認可能沒有正確的解決方案
+        <details class="src-accordion"><summary>展開原文段落</summary><div class="src-body">
+          <p class="key-sentence">信心是你有多相信自己的程度，證據顯示這有別於你有多相信你的方法。你能對自己在未來達成目標的能力有信心，同時保持謙虛地探問自己目前是否擁有正確的工具，<span class="hl">這是信心的甜蜜點</span>。</p>
+          <p>我們想獲取的是<span class="hl-green">自信的謙遜</span>：對自己的能力有信心，同時明白我們可能沒有正確的解決方式，或者甚至是沒有解決對的問題。這帶給我們足夠的懷疑，重新檢視我們的原有知識，還有足夠的信心去追求新見解。</p>
+        </div></details>
+      </li>
+      <li>冒牌者症候群的三大好處：激勵更努力、促進更聰明地工作、讓你成為更好的學習者
+        <details class="src-accordion"><summary>展開原文段落</summary><div class="src-body">
+          <p>感覺像冒牌貨的<span class="hl">第一項好處</span>是，它會激勵我們更努力工作。<span class="hl">第二</span>，冒牌貨的想法能激勵我們更聰明地工作。當我們不相信自己會贏，重新思考策略也不會有任何損失。<span class="hl">第三</span>，感覺像冒牌貨能讓我們成為更好的學習者。</p>
+          <p class="key-sentence">「<span class="hl-blue">學習需要心存謙遜地了解，你有需要學習的地方。</span>」</p>
+        </div></details>
+      </li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon engineer">🔧</div>
+      <div class="card-label engineer">工程師視角</div>
+    </div>
+    <div class="engineer-text">
+      <p>達克效應在工程團隊中很常見：剛學會某個框架的人最自信自己精通了，反而是資深工程師更常說「我不確定」。<code>Confident Humility</code> 是最理想的 tech lead 特質——對自己的學習能力有信心，但對當前的技術方案保持懷疑。就像 Spanx 創辦人的心態：不會寫程式就去學，不確定架構就多做 <code>prototype</code>。</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon takeaway">💡</div>
+      <div class="card-label takeaway">Takeaway</div>
+    </div>
+    <ul>
+      <li>注意「愚蠢山」：一點知識是最危險的，因為你有了信心卻還沒有能力自我糾正</li>
+      <li>冒牌者症候群不是弱點——它是重新思考的觸發器</li>
+      <li>自負令我們對缺點視而不見，謙遜是反射鏡片，自信的謙遜則是矯正鏡片</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon quote">💬</div>
+      <div class="card-label quote">金句</div>
+    </div>
+    <div class="quote-block">
+      <p>自負是無知加上信念。謙虛是具滲透性的濾網，吸取人生經驗並轉換成知識及智慧。傲慢是一片橡膠防護板，人生經驗會從上方彈開。</p>
+      <span class="q-author">— Tim Urban</span>
+    </div>
+    <div class="quote-block">
+      <p>信心經常是進步的結果，但也是其肇因。我們不必等到擁有自信才能完成艱難的目標，我們可以透過完成艱難目標來打造信心。</p>
+    </div>
+  </div>
+</section>
+<hr class="divider">
+
+<!-- ========== CH03 ========== -->
+<section class="chapter" id="ch03">
+  <div class="chapter-num">Chapter 03</div>
+  <h2>想法有誤的喜悅：不相信你所想的一切快感</h2>
+  <div class="chapter-epigraph">
+    我有哈佛的學位，每當我犯了錯，世界就變得更不合理一些。
+    <span class="author">— 費雪．克雷博士 (Cheers)</span>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon summary">📋</div>
+      <div class="card-label summary">本章摘要</div>
+    </div>
+    <ul>
+      <li>諾貝爾獎得主丹尼爾．康納曼對發現自己的想法有誤感到興奮——「這代表我的錯誤將會比以前更少一些」
+        <details class="src-accordion"><summary>展開原文段落</summary><div class="src-body">
+          <p>後來他告訴我，他對我的研究結果大感意外。當你讀到一項令你大感意外的研究時，你會作何反應？許多人會變得有防備心。<span class="hl">丹尼的做法相反，他的眼睛亮了起來，咧嘴而笑。「這真是太棒了，」他說。「我的想法錯了。」</span></p>
+          <p class="key-sentence">他說他拒絕讓他的信念變成他這個人的一部分。「<span class="hl">我改變心意的速度，快到令我的同僚抓狂。</span>我對想法的依附是暫時性的，並未存在著無條件的愛。」</p>
+        </div></details>
+      </li>
+      <li>極權自我：內心的獨裁者會排除威脅信念的資訊，就像北韓控制媒體
+        <details class="src-accordion"><summary>展開原文段落</summary><div class="src-body">
+          <p>當某個核心信念受到質疑，我們傾向於封閉而非開放。<span class="hl">這就像是有個迷你的獨裁者住在我們的腦袋裡</span>，控制通往心智的大量事實，很像是金正恩控制北韓的媒體。這在心理學的專有名詞叫做「<span class="hl-purple">極權自我</span>」，它的任務是排除危險的資訊。</p>
+          <p>神經科學家發現，當我們的核心信念受到挑戰，可能會觸發杏仁核，也就是原始的「蜥蜴腦」，啟動一場激烈的「戰或逃」回應。</p>
+        </div></details>
+      </li>
+      <li>脫離的兩種方式：(1) 把現在的你與過去的你分開 (2) 把看法與身分認同分開
+        <details class="src-accordion"><summary>展開原文段落</summary><div class="src-body">
+          <p>為了釋放犯錯的喜悅，我們需要脫離。我學到兩種方式：<span class="hl">將你的現在跟過去分開</span>，以及<span class="hl">將你的看法跟認同分開</span>。</p>
+          <p class="key-sentence">「我們是誰」應該是<span class="hl-green">你重視什麼</span>，而非<span class="hl">你相信什麼</span>的問題。價值是你在生活中的核心原則。以這些原則來建立你的自我認同，你便能保持開放的心態，以最佳的方式來提升它們。</p>
+        </div></details>
+      </li>
+      <li>超級預測者的秘密：每個問題平均更新預測 4 次（一般人只有 2 次），不把觀點當身分認同
+        <details class="src-accordion"><summary>展開原文段落</summary><div class="src-body">
+          <p>能「預測成功」唯一最重要的驅動力，是<span class="hl">他們有多常「更新自己的信念」</span>。參賽了幾年之後，一般選手會針對每個問題更新預測兩次。<span class="hl-blue">超級預測者則對每個問題更新預測四次以上。</span></p>
+          <p class="key-sentence">較佳的判斷力不見得需要幾十次或幾百次的更新，<span class="hl">只要多花點心思去重新思考，就能造成差別了</span>。他們把自己的看法視為直覺，而非事實；當作有趣的可能性，而不是加以擁抱的事實。</p>
+        </div></details>
+      </li>
+      <li>承認錯誤不會損害聲譽——英國物理學家公開承認發現不存在的行星，獲得全場起立鼓掌
+        <details class="src-accordion"><summary>展開原文段落</summary><div class="src-body">
+          <p>安德魯在數百位同僚的面前走進了大廳，承認他的錯誤。<span class="hl">當他結束招認之後，整個大廳爆發一陣起立鼓掌</span>，某位天文學家稱之為「我所見過最值得尊敬的事。」</p>
+          <p class="key-sentence">心理學家發現，承認失誤並不會讓自己看起來比較不稱職，那是<span class="hl-green">誠實以及具有學習意願的展現</span>。畢竟，「假如你的責任是要把東西修好，那麼是誰弄壞的也就不重要了。」</p>
+        </div></details>
+      </li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon engineer">🔧</div>
+      <div class="card-label engineer">工程師視角</div>
+    </div>
+    <div class="engineer-text">
+      <p>在 <code>postmortem</code> 文化中，我們鼓勵坦承系統故障的根因。但在日常決策中呢？當你提出的架構設計被證明不理想時，你是為它辯護還是開心地說「我學到了」？超級預測者的方法很像 <code>agile</code>：不斷迭代、快速修正、不依附於任何一版設計。把每個 <code>technical decision</code> 都附上「什麼情況下我會改變這個決定」的條件清單。</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon takeaway">💡</div>
+      <div class="card-label takeaway">Takeaway</div>
+    </div>
+    <ul>
+      <li>用價值而非看法定義你的身分——「我是追求真相的人」而非「我是 X 技術的支持者」</li>
+      <li>列出「什麼條件下我會改變這個決定」——這就是超級預測者的方法</li>
+      <li>笑自己犯的錯——自我解嘲是自信的謙遜與機智的象徵</li>
+      <li>想法出錯，是你能確定自己有所學習的唯一方式</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon quote">💬</div>
+      <div class="card-label quote">金句</div>
+    </div>
+    <div class="quote-block">
+      <p>我改變心意的速度，快到令我的同僚抓狂。我對想法的依附是暫時性的，並未存在著無條件的愛。</p>
+      <span class="q-author">— Daniel Kahneman</span>
+    </div>
+    <div class="quote-block">
+      <p>假如你不自我反省，並且心想：「哇，一年前的我還真蠢。」那麼你這一年來肯定沒學到多少。</p>
+      <span class="q-author">— Ray Dalio</span>
+    </div>
+  </div>
+</section>
+<hr class="divider">
+
+<!-- ========== CH04 ========== -->
+<section class="chapter" id="ch04">
+  <div class="chapter-num">Chapter 04</div>
+  <h2>正向吵架俱樂部：建設性衝突的心理學</h2>
+  <div class="chapter-epigraph">
+    爭論俗不可耐，因為在道德社會裡，每個人都抱持完全相同的觀點。
+    <span class="author">— 王爾德 Oscar Wilde</span>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon summary">📋</div>
+      <div class="card-label summary">本章摘要</div>
+    </div>
+    <ul>
+      <li>萊特兄弟一起發明飛機的秘密不是和諧——而是不斷爭吵。「我喜歡和奧維吵。」威爾伯說
+        <details class="src-accordion"><summary>展開原文段落</summary><div class="src-body">
+          <p>當萊特兄弟說他們一起思考，他們真正的意思是<span class="hl">他們一起奮鬥，吵架是家庭生活的日常</span>。他們培養出勇氣去捍衛自己的想法，以及吵架吵輸卻不會失去決心的復原力。</p>
+          <p>他們不斷爭吵是因為他們樂在其中，而且從中學得經驗。<span class="hl-blue">「我喜歡和奧維吵。」</span>威爾伯表示。</p>
+        </div></details>
+      </li>
+      <li>兩種衝突：人際衝突（敵意）有害 vs. 任務衝突（理念碰撞）有益
+        <details class="src-accordion"><summary>展開原文段落</summary><div class="src-body">
+          <p class="key-sentence"><span class="hl">人際衝突</span>在某方面來說具有破壞性，因為它阻礙了重新思考。當<span class="hl-green">任務衝突</span>帶來不同的想法，阻止我們陷入過度自信的循環時，它可以是具有建設性的。它能幫助我們保持謙卑、呈現疑慮，並且讓我們對於「自己錯失了什麼」心生好奇。</p>
+          <p>總而言之，有一百多項研究檢視了超過八千個團隊的衝突型態。這些研究的整合分析顯示，<span class="hl">人際衝突通常不利於表現，不過一些任務衝突倒是有好處</span>。正如某個研究團隊所做的結論：「<span class="hl-blue">缺乏衝突不等於和諧，而是漠不關心。</span>」</p>
+        </div></details>
+      </li>
+      <li>皮克斯《超人特攻隊》：導演布萊德．柏德刻意找「海盜」——心懷不滿但有才華的人組成異議網絡
+        <details class="src-accordion"><summary>展開原文段落</summary><div class="src-body">
+          <p>布萊德去找了那些<span class="hl">最不適合待在皮克斯的人</span>來參與他的企劃案：那些難相處、不開心又心懷不滿的人。有些人會稱他們是害群之馬，其他人則把他們叫做「<span class="hl">海盜</span>」。</p>
+          <p class="key-sentence">「我想要心懷不滿的人，因為他們會有更好的做事方式，但是卻找不到管道，」布萊德告訴我。「<span class="hl-blue">就像在車庫就發動賽車，而不是等上了跑道的才發動。你打開車庫大門，天哪，那些人會帶你到某個地方。</span>」</p>
+        </div></details>
+      </li>
+      <li>異議網絡 vs. 支持網絡：你需要的不是啦啦隊，而是願意指出你盲點的批評者
+        <details class="src-accordion"><summary>展開原文段落</summary><div class="src-body">
+          <p>親和的人會形成一個很棒的支持網絡：他們樂於鼓勵我們，為我們歡呼加油。但重新思考需要不同類型的網絡：一個<span class="hl">「異議網絡」</span>，一群我們相信會指出我們的盲點，並且協助我們克服弱點的人。</p>
+          <p class="key-sentence">我在找不尋求他人認同的給予者。<span class="hl-green">不尋求他人認同的給予者經常能做出最佳的批評</span>：他們的用意在於提升那個作品，而不是滿足自己的自尊。他們不是因為自己感到不安而批評，他們是因為在乎才提出異議。</p>
+        </div></details>
+      </li>
+      <li>萊特兄弟的突破時刻：爭論「如何」而非「為何」，最後發現雙方都錯了，找到更好的螺旋槳設計
+        <details class="src-accordion"><summary>展開原文段落</summary><div class="src-body">
+          <p>隔天早上，萊特兄弟以不同方式來著手處理螺旋槳的問題。當他們轉換到科學家模式，他們就比較少聚焦在<span class="hl">為何</span>不同的解決方案會成功或失敗，而是專注於那些解決辦法<span class="hl-green">如何</span>能成功。</p>
+          <p class="key-sentence">最後，他們找出雙方的方法裡頭的問題，並且明白<span class="hl">兩人都錯了</span>。在一場出色的爭論中，我們的對手不是陪襯物，<span class="hl-blue">而是螺旋槳。在兩具相同的螺旋槳朝不同方向旋轉之餘，我們的思考不會困在地面上，它會起飛。</span></p>
+        </div></details>
+      </li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon engineer">🔧</div>
+      <div class="card-label engineer">工程師視角</div>
+    </div>
+    <div class="engineer-text">
+      <p>這一章直接對應 <code>code review</code> 和 <code>design review</code> 文化。異議網絡 = 你的 PR reviewer 應該是那些會真正挑戰你設計的人，而非只是按 approve。皮克斯的「海盜團」= hackathon 中敢於打破常規的工程師。關鍵區分：「你這段 code 邏輯有問題」是任務衝突（好的）；「你寫的東西都很爛」是人際衝突（壞的）。建議在 team retro 中以「我們可以討論嗎？」開場而非「我不同意」。</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon takeaway">💡</div>
+      <div class="card-label takeaway">Takeaway</div>
+    </div>
+    <ul>
+      <li>打造你的「異議網絡」——找那些不尋求認同、但真心在乎品質的人</li>
+      <li>在團隊中把衝突框架為「討論」而非「意見分歧」，降低防備心</li>
+      <li>爭論「如何」（How）而非「為何」（Why）更容易啟動重新思考</li>
+      <li>沉默不是和諧，而是漠不關心</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon quote">💬</div>
+      <div class="card-label quote">金句</div>
+    </div>
+    <div class="quote-block">
+      <p>正向吵架俱樂部第一條守則：避免態度不佳的爭論。沉默是不尊重你觀點的價值，還有你進行一場文明爭執的能力。</p>
+    </div>
+    <div class="quote-block">
+      <p>誠實的爭論只是一個過程，雙方一起挑出對方眼中的錯誤，讓彼此都能看得清楚。</p>
+      <span class="q-author">— Wilbur Wright</span>
+    </div>
+  </div>
+</section>
+<hr class="divider">
+
+<!-- ========== CH05 ========== -->
+<section class="chapter" id="ch05">
+  <div class="chapter-num">Chapter 05</div>
+  <h2>與敵人共舞：如何贏得辯論並影響他人</h2>
+  <div class="chapter-epigraph">
+    讓某人在爭論時精疲力盡，這和說服對方並不相同。
+    <span class="author">— Tim Kreider</span>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon summary">📋</div>
+      <div class="card-label summary">本章摘要</div>
+    </div>
+    <ul>
+      <li>世界辯論冠軍哈里許 vs. IBM AI「辯論者計畫」——人類靠「找共同點」和「少而精的論點」獲勝
+        <details class="src-accordion"><summary>展開原文段落</summary><div class="src-body">
+          <p>電腦提出一個又一個研究，來支持一長串贊成幼兒園補助的理由。哈里許就像個有技巧的談判者，<span class="hl">只聚焦在兩個反駁點</span>，他知道提出太多的論點，可能要付出開展、闡述及強化最佳觀點的代價。</p>
+          <p class="key-sentence">「<span class="hl-blue">假如你有太多論述，你會淡化每一個論述的力量</span>，」他告訴我。研究過一百億個句子之後，電腦尚未學會贊同另一方論述的元素，顯然是因為在人類撰寫的四億篇文章中，<span class="hl">那種行為十分罕見</span>。</p>
+        </div></details>
+      </li>
+      <li>談判專家 vs. 普通談判者的五大差異：計畫共同點、論點少而精、避免攻防循環、多提問、評論對話過程
+        <details class="src-accordion"><summary>展開原文段落</summary><div class="src-body">
+          <p>談判專家安排了他們可能和對方採取的一套舞步，有<span class="hl">超過三分之一的規劃都放在找出共同點</span>。他們實際上提出<span class="hl">較少的理由</span>來支持他們的論點。正如瑞克門所言：「<span class="hl-blue">一個較弱的論點通常會削弱一個較強的論點。</span>」</p>
+          <p>專家每提出五項意見，至少有一項是以問號結尾。他們比較會去<span class="hl-green">評論自己對於過程的感受</span>，並且測試自己對另一方感受的了解。</p>
+        </div></details>
+      </li>
+      <li>邏輯惡霸的陷阱：用理性論點壓垮對方 ≠ 說服對方
+        <details class="src-accordion"><summary>展開原文段落</summary><div class="src-body">
+          <p>「<span class="hl">邏輯惡霸</span>，」潔咪又說了一遍。「你只是用理性論點壓垮我，我雖然不贊同，但是無法反駁。」</p>
+          <p class="key-sentence">然後潔咪解釋，我的方法其實沒幫助，<span class="hl">我爭辯得越激烈，她就越堅持己見</span>。我攻擊得越猛烈，對手的反擊便更激烈，我精準聚焦在說服他們接受我的觀點，卻表現得像傳教士和檢察官。</p>
+        </div></details>
+      </li>
+      <li>鋼鐵人策略：先處理對方最有力的觀點（而非最薄弱的稻草人）
+        <details class="src-accordion"><summary>展開原文段落</summary><div class="src-body">
+          <p>大部分的人會立即從<span class="hl-purple">稻草人</span>開始，在另一方最薄弱的論點上戳洞。哈里許的做法相反：他考慮他們最有力的論點，通常稱之為<span class="hl">鋼鐵人</span>。</p>
+          <p class="key-sentence">他並未試圖破除幼兒園對兒童有益的論述，而是<span class="hl-green">接受這種觀點是有根據的</span>，這使得他能和對手以及觀眾的觀點產生連結。</p>
+        </div></details>
+      </li>
+      <li>辯論是舞蹈不是戰爭——最可能說服你改變心意的人是你自己
+        <details class="src-accordion"><summary>展開原文段落</summary><div class="src-body">
+          <p class="key-sentence"><span class="hl">一場好的辯論不是戰爭，甚至不是拔河。它比較像是一支尚未編排的舞蹈</span>，要和心中有一套不同舞步的夥伴協商。假如你太努力嘗試帶舞，你的夥伴會抗拒。</p>
+          <p>心理學家長久以來發現，<span class="hl-blue">最可能說服你改變心意的人是你自己</span>。你能挑選你覺得最令人信服的理由，然後帶著立足在那些理由上的真實感受離開。</p>
+        </div></details>
+      </li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon engineer">🔧</div>
+      <div class="card-label engineer">工程師視角</div>
+    </div>
+    <div class="engineer-text">
+      <p>技術辯論（選 A 還是 B 方案）中，最有效的不是堆砌大量效能數據壓倒對方。談判專家的方法：先承認對方方案的優點，只提出 1-2 個最關鍵的差異點，然後問「什麼條件下你會選我的方案？」。RFC / ADR 的寫作技巧也一樣——<code>少即是多</code>，一個紮實的 benchmark 勝過十個模糊的理由。面試時也是如此：坦承你的不足反而更有說服力。</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon takeaway">💡</div>
+      <div class="card-label takeaway">Takeaway</div>
+    </div>
+    <ul>
+      <li>先找共同點，再談分歧——「我想我們的意見分歧比看起來的似乎少很多」</li>
+      <li>少即是多：一個弱論點會削弱一個強論點</li>
+      <li>問「什麼樣的證據能改變你的看法？」比堆砌論據更有效</li>
+      <li>表達中等自信比高自信更有說服力</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon quote">💬</div>
+      <div class="card-label quote">金句</div>
+    </div>
+    <div class="quote-block">
+      <p>一場好的辯論不是戰爭，甚至不是拔河。它比較像是一支尚未編排的舞蹈，要和心中有一套不同舞步的夥伴協商。</p>
+    </div>
+    <div class="quote-block">
+      <p>在一場激烈爭執中，你總是可以停下來提問：「什麼樣的證據會改變你的心意？」假如答案是「什麼都不行」，那麼就沒必要繼續這場辯論了。</p>
+    </div>
+  </div>
+</section>
+<hr class="divider">
+
+<!-- ========== CH06 ========== -->
+<section class="chapter" id="ch06">
+  <div class="chapter-num">Chapter 06</div>
+  <h2>棒球場上的仇恨：動搖刻板印象以消弭偏見</h2>
+  <div class="chapter-epigraph">
+    我討厭死洋基隊了，甚至嚴重到我在第一次告解時懺悔，我希望別人受傷。
+    <span class="author">— Doris Kearns Goodman</span>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon summary">📋</div>
+      <div class="card-label summary">本章摘要</div>
+    </div>
+    <ul>
+      <li>黑人音樂家達洛．戴維斯與三K黨成員交友，最終說服 200+ 白人至上主義者離開仇恨團體
+        <details class="src-accordion"><summary>展開原文段落</summary><div class="src-body">
+          <p>達洛的反應不同：他捧腹大笑。他問出從十歲起就在心上揮之不去的一個問題：<span class="hl">「你根本不認識我，怎麼會討厭我？」</span></p>
+          <p class="key-sentence">「<span class="hl-green">我沒有改變任何人的信念，</span>」他說。「我給了他們理由去思考人生方向，他們思考這件事，然後心想：我需要一條更好的道路，這麼做就對了。」</p>
+        </div></details>
+      </li>
+      <li>打破刻板印象的三次失敗嘗試：共識認同、賦予個人人性、只呈現正面特質——都不夠
+        <details class="src-accordion"><summary>展開原文段落</summary><div class="src-body">
+          <p>在一個理想的世界中，認識個別團體成員會賦予團體人性，不過進一步了解一個人經常會使得這個人<span class="hl">有別於她的團體</span>。</p>
+          <p class="key-sentence">當我們遇見違抗某種刻板印象的團體成員時，我們的第一直覺不是把他們看成範例去重新思考刻板印象，而是<span class="hl">把他們看成例外</span>，堅守我們既有的信念。</p>
+        </div></details>
+      </li>
+      <li>成功的方法：讓人們反思自己偏見的武斷性——「如果你出生在對方家庭，你也會是他們的球迷」
+        <details class="src-accordion"><summary>展開原文段落</summary><div class="src-body">
+          <p>我們發現關鍵在於思考他們的<span class="hl">憎惡武斷性</span>，而非敵隊的正向特質。無論那些球迷是否產生理由去喜歡對手，<span class="hl-blue">當他們反省那種敵對態度有多愚蠢時，他們便展現較少的敵意</span>。</p>
+          <p>「假如有人只因為我喜歡的球隊而討厭我，感覺很不公平。<span class="hl-green">這幾乎像是某種偏見</span>，因為他們是根據我的某件事來批判我，並為了那個原因而討厭我。」</p>
+        </div></details>
+      </li>
+      <li>反事實思考：想像自己生在不同環境會相信什麼，能有效動搖根深蒂固的刻板印象
+        <details class="src-accordion"><summary>展開原文段落</summary><div class="src-body">
+          <p class="key-sentence">在心理學中，<span class="hl-purple">反事實思考</span>意味著，想像我們的生活環境如何能不同地展開。當我們理解我們能多輕易抱持不同的刻板印象，我們可能會<span class="hl">更願意更新我們的觀點</span>。</p>
+          <p>為了啟動反事實思考，你可能要問別人一些問題，像是：<span class="hl-blue">假如你生來是黑人、西班牙裔、亞洲人，或是美國原住民，你的刻板印象會有何不同？</span></p>
+        </div></details>
+      </li>
+      <li>群際接觸效應：94% 的研究顯示，和不同群體的成員互動能減少成見
+        <details class="src-accordion"><summary>展開原文段落</summary><div class="src-body">
+          <p>在一項包含五百多份研究及超過二十五萬名受試者的整合分析中，<span class="hl">有94％的案例顯示，和另一個群組的成員互動能減少成見</span>。要幫助人們從刻板印象的高塔抽出那些不穩定的疊疊樂積木，最有效的方式是<span class="hl-green">和他們當面談</span>。</p>
+        </div></details>
+      </li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon engineer">🔧</div>
+      <div class="card-label engineer">工程師視角</div>
+    </div>
+    <div class="engineer-text">
+      <p>技術團隊中常見的「部落主義」：前端 vs. 後端、iOS vs. Android、Vim vs. Emacs。這些認同感帶來歸屬感，但也製造不必要的對立。反事實思考很實用：「如果你第一份工作用的是 Python 而不是 Java，你今天的技術偏好會不會完全不同？」認清技術偏好的武斷性，能讓跨團隊協作更順暢。跨職能 <code>pairing</code> 就是工程界的「群際接觸」。</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon takeaway">💡</div>
+      <div class="card-label takeaway">Takeaway</div>
+    </div>
+    <ul>
+      <li>問自己：「如果我出生在不同的技術環境，我還會有同樣的技術偏好嗎？」</li>
+      <li>打破刻板印象的最佳方式：面對面對話，而不是理論辯論</li>
+      <li>「我沒有改變任何人的信念，我給了他們理由去思考人生方向。」</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon quote">💬</div>
+      <div class="card-label quote">金句</div>
+    </div>
+    <div class="quote-block">
+      <p>我們活在太空時代，然而還是有很多人以石器時代的思維在思考。我們的意識形態需要追上我們的科技。</p>
+      <span class="q-author">— Daryl Davis</span>
+    </div>
+  </div>
+</section>
+<hr class="divider">
+
+<!-- ========== CH07 ========== -->
+<section class="chapter" id="ch07">
+  <div class="chapter-num">Chapter 07</div>
+  <h2>疫苗溝通者及溫和的質問者：正確的聆聽方式如何帶給人們動機去改變</h2>
+  <div class="chapter-epigraph">
+    這是難得一見的人物，想要聽他不想聽的話。
+    <span class="author">— 致敬 Dick Cavett</span>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon summary">📋</div>
+      <div class="card-label summary">本章摘要</div>
+    </div>
+    <ul>
+      <li>動機式晤談（Motivational Interviewing）：不是告訴別人該做什麼，而是幫助他們找到自己的改變動機
+        <details class="src-accordion"><summary>展開原文段落</summary><div class="src-body">
+          <p class="key-sentence">兩人合作研究出一種實務的核心原則，叫做「<span class="hl">動機式晤談</span>」。它的中心前提是：<span class="hl-blue">我們很少能激發他人改變。我們比較有機會協助他們找出自己的動機去做改變。</span></p>
+          <p>動機式晤談是以一種謙遜又好奇的態度展開，我們不知道有什麼可能帶給他人動機去做出改變，但是我們迫切想找出來。我們的角色是拿起一面鏡子，讓他們能更清楚看見自己。</p>
+        </div></details>
+      </li>
+      <li>四大技巧：開放式問句、反應式傾聽、確認對方改變的能力、總結
+        <details class="src-accordion"><summary>展開原文段落</summary><div class="src-body">
+          <p>動機式晤談的過程有三個關鍵技巧：<span class="hl">提出開放式問句</span>、<span class="hl">反應式傾聽</span>、<span class="hl">確認對方改變的欲望及能力</span>。</p>
+          <p class="key-sentence">動機式晤談有第四個技巧：<span class="hl-green">總結</span>。這經常受到建議用在對話以及轉變點的結尾。這是為了說明你對他人改變的理由有何了解，檢視你是否遺漏或曲解任何事，以及詢問他們的計畫和接下來的可能步驟。</p>
+        </div></details>
+      </li>
+      <li>疫苗溝通師亞諾用一個多小時的傾聽，說服了反疫苗母親讓脆弱的早產兒接種疫苗
+        <details class="src-accordion"><summary>展開原文段落</summary><div class="src-body">
+          <p>亞諾告訴瑪莉海倫，他害怕萬一托比得了麻疹的話，可能會有什麼狀況，不過<span class="hl">他接受她的決定，而且想進一步了解</span>。接下來的一個多小時，他對於她如何做出不接種疫苗的決定，提出開放式問句。</p>
+          <p class="key-sentence">瑪莉海倫回想起有個關鍵的轉捩點是，當亞諾告訴我「<span class="hl-blue">無論我是否選擇接種疫苗，他都認為我是為了孩子好，尊重我的決定。就是那句話，對我來說，那勝過千言萬語。</span>」</p>
+        </div></details>
+      </li>
+      <li>烏干達和平使者貝蒂：靠「傾聽」而非「說服」，讓叛軍首領願意進行和平對談
+        <details class="src-accordion"><summary>展開原文段落</summary><div class="src-body">
+          <p>在每個營地，她都對人們說，她不是去那裡跟他們說教，而是去<span class="hl">聆聽他們的想法</span>。她在篝火前安靜地坐上幾個小時，寫著筆記，不時插話提出問題。</p>
+          <p class="key-sentence">「<span class="hl-green">假如你們想罵我，那就請便吧，</span>」她說。「如果你們要我離開，我會照做。」貝蒂若有所思地說：「就算是魔鬼也喜歡有人聽他說。」</p>
+        </div></details>
+      </li>
+      <li>翻正反射的陷阱：我們本能地想修正問題和提供答案，但人們需要的是同理心而非解決方案
+        <details class="src-accordion"><summary>展開原文段落</summary><div class="src-body">
+          <p>我們都容易受到「<span class="hl-purple">翻正反射</span>」的影響，正如米勒及羅爾尼克所描述，那是修正問題並提供答案的欲望。一場技巧純熟的動機式晤談能抵抗翻正反射。</p>
+          <p class="key-sentence">雖然人們希望醫生能治好他們的骨折，然而，<span class="hl">說到他們腦子裡的問題時，他們要的經常是同情多過解決方法</span>。</p>
+        </div></details>
+      </li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon engineer">🔧</div>
+      <div class="card-label engineer">工程師視角</div>
+    </div>
+    <div class="engineer-text">
+      <p>工程師最常犯的溝通錯誤就是「翻正反射」——別人剛開口說問題，我們已經在腦中組裝解決方案了。1-on-1 會議、mentoring、甚至 user interview 都需要動機式晤談的技巧。不是說「你應該用 X 框架」，而是問「你在用目前的工具時遇到什麼困難？」「你理想中的開發體驗是什麼樣的？」讓對方自己得出結論，接受度會高很多。</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon takeaway">💡</div>
+      <div class="card-label takeaway">Takeaway</div>
+    </div>
+    <ul>
+      <li>提高你的「問題 vs. 陳述」比例——多問、多聽、少給答案</li>
+      <li>取得許可再分享資訊：「我能根據我的經驗分享一些想法嗎？」</li>
+      <li>尊重對方的自主權：「這完全取決於你的選擇」反而能推動改變</li>
+      <li>就算是魔鬼也喜歡有人聽他說</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon quote">💬</div>
+      <div class="card-label quote">金句</div>
+    </div>
+    <div class="quote-block">
+      <p>許多溝通者試圖讓自己看起來很聰明，但厲害的聆聽者比較有興趣讓對方感覺自己聰明。</p>
+    </div>
+    <div class="quote-block">
+      <p>反向魅力。多棒的措詞，捕捉了出色聆聽者的魅力特質。</p>
+    </div>
+  </div>
+</section>
+<hr class="divider">
+
+<!-- ========== CH08 ========== -->
+<section class="chapter" id="ch08">
+  <div class="chapter-num">Chapter 08</div>
+  <h2>劍拔弩張的對話：為我們的分歧討論消除對立</h2>
+  <div class="chapter-epigraph">
+    當衝突變得陳腔濫調，錯綜複雜的情況就成了突發新聞。
+    <span class="author">— Amanda Ripley</span>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon summary">📋</div>
+      <div class="card-label summary">本章摘要</div>
+    </div>
+    <ul>
+      <li>哥倫比亞大學困難對話實驗室：將議題呈現為「多元觀點的複雜問題」（而非二分法），100% 的受試者都能在墮胎議題上達成共同聲明
+        <details class="src-accordion"><summary>展開原文段落</summary><div class="src-body">
+          <p>他隨機分派配對受試者閱讀另一個版本的文章。他並未將槍枝管制形容成兩面之間的黑白分歧，而是<span class="hl">把這項爭論設定成有許多灰色區域的複雜議題</span>，呈現出許多不同的觀點。</p>
+          <p class="key-sentence">這個版本導致<span class="hl-blue">100％的受試者都提出並簽署關於墮胎法的共同聲明</span>。</p>
+        </div></details>
+      </li>
+      <li>二元偏誤：我們習慣把世界簡化為兩個陣營，但現實總有灰色地帶
+        <details class="src-accordion"><summary>展開原文段落</summary><div class="src-body">
+          <p>心理學家對此有個說法：<span class="hl-purple">二元偏誤</span>。這是一種基本的人類傾向，將複雜的連續性簡化成兩個類別，藉此尋求澄清及結束。</p>
+          <p class="key-sentence">這種傾向的解藥是「<span class="hl">複雜化</span>」：在某個主題展現各種觀點。我們或許相信，透過以一體兩面的方式討論敏感話題，我們會逐漸進步。不過假如我們<span class="hl-green">透過稜鏡的許多鏡片來呈現這些主題</span>，人們其實會更傾向於重新思考。</p>
+        </div></details>
+      </li>
+      <li>複雜化是解藥：細微差異、警告語、可能性——這三招能讓對話更有生產力
+        <details class="src-accordion"><summary>展開原文段落</summary><div class="src-body">
+          <p>有新的研究顯示，當記者承認某個複雜議題有些不確定的相關事實時，這並不會破壞讀者的信任。<span class="hl">當專家表達懷疑，他們變得更具說服力。</span></p>
+          <p class="key-sentence">在一系列的實驗中，心理學家演示當新聞報導包含<span class="hl-blue">警告的科學</span>時，它們成功地吸引讀者的興趣，並且讓他們保持開放的思維。承認複雜性不會讓演說者及作者比較無法令人信服，而是<span class="hl-green">提升他們的可信度</span>。</p>
+        </div></details>
+      </li>
+      <li>情緒複雜性：有成效的對話包含多種混合情緒（憤怒 + 好奇 + 焦慮），而非單一的情緒
+        <details class="src-accordion"><summary>展開原文段落</summary><div class="src-body">
+          <p>研究了五百多份對話之後，他發現那些沒有太多成效的對話，其特色是比較有限的正面及負面情緒。</p>
+          <p class="key-sentence"><span class="hl">有成效的對話涵蓋了更多樣化的情緒</span>，他們並非比較沒有情緒，而是具有更多<span class="hl-purple">情緒複雜性</span>。人們有一度可能對另一個人的觀點感到生氣，不過到了下一分鐘，他們便滿心好奇地想進一步了解。</p>
+        </div></details>
+      </li>
+      <li>觀點尋求 > 觀點取替：別猜別人在想什麼，直接問
+        <details class="src-accordion"><summary>展開原文段落</summary><div class="src-body">
+          <p>在二十五年來的實驗中，「想像他人的觀點」無法帶來更多精確的洞察力，而且偶爾會讓受試者對自己不正確的判斷力更具信心。<span class="hl">觀點取替行不通，因為我們根本不會讀心術，我們只是在猜。</span></p>
+          <p class="key-sentence">有用的不是<span class="hl-purple">觀點取替</span>，而是<span class="hl-green">觀點尋求</span>：真正和別人交談，深入了解對方觀點的細微差異。好的科學家就會這麼做：與其根據最少的線索做出關於他人的結論，他們以開始交談來測試自己的假設。</p>
+        </div></details>
+      </li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon engineer">🔧</div>
+      <div class="card-label engineer">工程師視角</div>
+    </div>
+    <div class="engineer-text">
+      <p>技術決策的二元偏誤無處不在：「monolith vs. microservice」「SQL vs. NoSQL」「REST vs. GraphQL」——但答案永遠是「It depends」。RFC 和 ADR 文件中加入複雜化元素很有效：(1) 「這個方案在 X 情境下效果更好，但在 Y 情境下不一定」(2) 「我們對效能假設的信心是中等的，需要 production data 驗證」(3) 警告：「這個設計在超過 10K QPS 時可能需要重新評估」。</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon takeaway">💡</div>
+      <div class="card-label takeaway">Takeaway</div>
+    </div>
+    <ul>
+      <li>抗拒把議題簡化為二選一——找出第三、第四種立場</li>
+      <li>承認不確定性不會損害可信度，反而會增加</li>
+      <li>當你發現自己在說「X 向來是好的」——你可能已經加入了觀念邪教</li>
+      <li>觀點尋求 > 觀點取替：真正去問，而不是去猜</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon quote">💬</div>
+      <div class="card-label quote">金句</div>
+    </div>
+    <div class="quote-block">
+      <p>缺乏衝突不等於和諧，而是漠不關心。</p>
+    </div>
+    <div class="quote-block">
+      <p>多樣化是好事，但是行之不易。——承認複雜性不會讓你比較無法令人信服，而是提升你的可信度。</p>
+    </div>
+  </div>
+</section>
+<hr class="divider">
+
+<!-- ========== CH09 ========== -->
+<section class="chapter" id="ch09">
+  <div class="chapter-num">Chapter 09</div>
+  <h2>重寫教科書：教導學生質疑知識</h2>
+  <div class="chapter-epigraph">
+    任何學校教育都不准插手我的教育。
+    <span class="author">— Grant Allen</span>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon summary">📋</div>
+      <div class="card-label summary">本章摘要</div>
+    </div>
+    <ul>
+      <li>教師艾琳故意發放 1940 年代的教科書，讓學生發現「教科書也會錯」，啟動科學家思維
+        <details class="src-accordion"><summary>展開原文段落</summary><div class="src-body">
+          <p>艾琳是故意把那份閱讀作業發下去。她收集舊的歷史書，因為她喜歡看到我們敘述的故事如何隨著時間改變。有些學生對內容信以為真地接受了。其他學生對於書中的錯誤及疏漏大感震驚。</p>
+          <p class="key-sentence">這個教訓讓他們開始<span class="hl">像科學家一樣思考</span>，質疑他們學習的內容：誰的故事包含在內，誰的故事被排除在外？</p>
+        </div></details>
+      </li>
+      <li>主動學習 vs. 講座：學生「喜歡」講座，但從互動學習中「學到」更多
+        <details class="src-accordion"><summary>展開原文段落</summary><div class="src-body">
+          <p>儘管學生比較喜歡講座，<span class="hl">他們其實從互動學習課程學到更多知識及技能</span>。因為這需要付出更多心力，所以樂趣變少，但是了解得更深入。</p>
+          <p class="key-sentence">一項整合分析收集了兩百二十五份研究，包含四萬六千多名大學生。平均來說，<span class="hl-blue">接受傳統講座的學生分數比主動學習的學生少了半級分</span>，而傳統講座學生比較可能不及格的機率是一．五五倍。</p>
+        </div></details>
+      </li>
+      <li>全 A 學生的困境：完美主義讓他們害怕犯錯，反而阻礙創新
+        <details class="src-accordion"><summary>展開原文段落</summary><div class="src-body">
+          <p>在學校想擁有優異的成績，經常需要精通舊有的思考方式，<span class="hl">打造具有影響力的事業，則需要新的思考方式</span>。</p>
+          <p class="key-sentence">「<span class="hl-green">畢業生代表不太可能成為未來的夢想家，</span>」教育研究者凱倫．亞諾說明。「他們通常融入體系，而不是去改變它。」那些拿到全A成績的人堅決不肯犯錯，以至於他們經常不願冒險去重新思考正統理論。</p>
+        </div></details>
+      </li>
+      <li>教育家朗恩．伯格：讓學生畫四版以上的草圖、透過評論課建立挑戰網絡、擁抱困惑
+        <details class="src-accordion"><summary>展開原文段落</summary><div class="src-body">
+          <p>他並未要求他們只是畫出一幢房屋，而是說：「我們要畫出<span class="hl">四種不同版本</span>的房屋草圖。」有些學生並未就此歇手，有許多人最後決定要畫八或十份草圖。</p>
+          <p class="key-sentence">「<span class="hl-blue">高品質意味著重新思考，重新工作，以及潤飾，</span>」朗恩思索著說。「他們在從頭來過時，需要覺得獲得讚美，而不是遭到奚落。」</p>
+        </div></details>
+      </li>
+      <li>好老師引進新思想，偉大的老師引進新的思考方式
+        <details class="src-accordion"><summary>展開原文段落</summary><div class="src-body">
+          <p class="key-sentence">我相信<span class="hl">好的老師引進新的思想，但是偉大的老師引進新的思考方式</span>。汲取老師的知識或許能幫助我們解決當天的挑戰，理解老師如何思考卻能幫助我們通過一生的挑戰。</p>
+          <p><span class="hl-green">教育不只是在我們的腦子裡累積資訊，它是在我們持續修改我們的草圖時所培養的習慣，並為我們建立持續學習的技能。</span></p>
+        </div></details>
+      </li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon engineer">🔧</div>
+      <div class="card-label engineer">工程師視角</div>
+    </div>
+    <div class="engineer-text">
+      <p>朗恩的「多版本草圖 + 評論課」就是工程界的 <code>iterative design</code> + <code>design critique</code>。一年級學生透過 6 版草圖畫出完美的蝴蝶，就像我們在 PR review 中透過多輪修改改進程式碼。團隊知識分享也適用：不要只做「講座式 tech talk」，試試 mob programming、pair review、或讓每個人做 5 分鐘的 lightning talk 分享他們的熱情。主動學習 > 被動聽講。</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon takeaway">💡</div>
+      <div class="card-label takeaway">Takeaway</div>
+    </div>
+    <ul>
+      <li>每年淘汰 20% 的舊做法，引進新實踐——這是持續重新思考的習慣</li>
+      <li>「高品質意味著重新思考、重新工作、以及潤飾」——第一版永遠不是最好的</li>
+      <li>不要害怕困惑——困惑是發現新領域的信號</li>
+      <li>學習的目的不是確認我們的信念，而是讓信念有所進化</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon quote">💬</div>
+      <div class="card-label quote">金句</div>
+    </div>
+    <div class="quote-block">
+      <p>教育不只是在我們的腦子裡累積資訊，它是在我們持續修改我們的草圖時所培養的習慣，並為我們建立持續學習的技能。</p>
+    </div>
+  </div>
+</section>
+<hr class="divider">
+
+<!-- ========== CH10 ========== -->
+<section class="chapter" id="ch10">
+  <div class="chapter-num">Chapter 10</div>
+  <h2>這不是我們一貫的做法：建立職場學習文化</h2>
+  <div class="chapter-epigraph">
+    要不是為了人們……地球會是工程師的天堂。
+    <span class="author">— Kurt Vonnegut</span>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon summary">📋</div>
+      <div class="card-label summary">本章摘要</div>
+    </div>
+    <ul>
+      <li>NASA 太空人盧卡的頭盔漏水事件：團隊假設是飲水袋漏水，沒有人問「你怎麼知道？」
+        <details class="src-accordion"><summary>展開原文段落</summary><div class="src-body">
+          <p>「<span class="hl">只要有任何一個人提問：『你怎麼知道是水袋滲漏呢？』</span>答案如果是：『因為有人告訴我。』這個回答就會引發警訊。這只要花個十分鐘去檢查，但是沒人這麼問。」</p>
+          <p class="key-sentence"><span class="hl-blue">你怎麼知道？</span>這是我們需要更常提出的問題，對我們自己和他人都是。它的力量存在於坦率之中——不加以批判，而是直接表達懷疑和好奇。</p>
+        </div></details>
+      </li>
+      <li>挑戰者號和哥倫比亞號悲劇的共同原因：績效文化壓制了心理安全感
+        <details class="src-accordion"><summary>展開原文段落</summary><div class="src-body">
+          <p>一九八六年，太空梭挑戰者號爆炸了。二○○三年，太空梭哥倫比亞號在類似的情況下解體。</p>
+          <p class="key-sentence"><span class="hl">重新思考不只是個人技能。它是一種集體能力，而且十分仰賴組織的文化。</span>當人們對自己的標準運作程序感到驕傲，在例行公事中取得信念，並且看到他們的決定透過成果而證實有效時，他們便錯過了重新思考的機會。</p>
+        </div></details>
+      </li>
+      <li>心理安全感的悖論：高心理安全感的團隊回報更多錯誤，但實際犯的錯更少
+        <details class="src-accordion"><summary>展開原文段落</summary><div class="src-body">
+          <p>她很意外地發現，團隊感受到的心理安全感越高，犯錯的比例也越高。不過艾德蒙森很快就看出了這份數據的一個重大限制：這些錯誤是自我報告。</p>
+          <p class="key-sentence">當她分析秘密觀察員的數據，結果大翻轉：<span class="hl">心理安全團隊提報了更多的錯誤，但是他們實際上犯的錯比較少</span>。他們能坦率承認錯誤，於是能得知是什麼造成錯誤，以免繼續發生。</p>
+        </div></details>
+      </li>
+      <li>蓋茲基金會實驗：領導者分享自己的缺點和過去的失敗經驗，比要求回饋更能建立持久的心理安全感
+        <details class="src-accordion"><summary>展開原文段落</summary><div class="src-body">
+          <p>我們並未要求他們去尋求回饋意見，而是隨機分配那些經理人<span class="hl">分享他們的過往經驗及收到的回饋意見</span>，還有未來的發展目標。</p>
+          <p class="key-sentence">藉由公開承認他們的某些不完美之處，經理人示範了他們能承受得了，也公開承諾對回饋意見保持開放的心態。<span class="hl-green">他們把脆弱正常化</span>，讓他們的團隊能更自在地接受他們自己的不足之處。一年後在心理安全感上有著持續的增長。</p>
+        </div></details>
+      </li>
+      <li>流程問責 vs. 結果問責：好的過程 + 壞的結果 = 聰明的實驗（不是失敗）
+        <details class="src-accordion"><summary>展開原文段落</summary><div class="src-body">
+          <p>只有讚美及獎勵結果很危險，因為這會讓人們對不良的策略產生過度信心。</p>
+          <p class="key-sentence">假如決策的結果是正面的，不見得稱得上是成功。假如過程淺薄，那麼你很幸運。假如決策過程深入，你可以把它視為進步。<span class="hl">假如結果是負面的，只有在決策過程淺薄時才算失敗。如果結果是負面的，但是你徹底評估這項決策，你便完成一項聰明的試驗。</span></p>
+        </div></details>
+      </li>
+      <li>放棄「最佳典範」，持續尋找「更好的典範」
+        <details class="src-accordion"><summary>展開原文段落</summary><div class="src-body">
+          <p class="key-sentence">在績效文化中，人們經常變得依附最佳典範。這麼做的風險是，<span class="hl">我們一旦宣布某種慣例是最好的，它就成為千年不變了</span>。我們宣揚它的優點，停止質疑它的缺點。所以我們最好持續尋找<span class="hl-green">更好的典範</span>。</p>
+          <p><span class="hl-blue">要求證據是進步的敵人。</span>這就是為什麼亞馬遜這類公司使用「不同意但執行」的原則。</p>
+        </div></details>
+      </li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon engineer">🔧</div>
+      <div class="card-label engineer">工程師視角</div>
+    </div>
+    <div class="engineer-text">
+      <p>這可能是對軟體工程師最直接相關的一章。<code>Blameless postmortem</code> = 心理安全感的具體實踐。亞馬遜的六頁備忘錄 = 流程問責的範例。Netflix 的「不同意但執行」 = 學習文化中的實驗精神。「你怎麼知道？」是最強大的 code review 問題——不帶批判，直接觸及假設的根基。建議在團隊中建立：(1) 領導者公開分享自己犯過的技術錯誤 (2) 用 decision log 記錄決策過程（不只記結果）(3) 獎勵發現問題的人，而非只獎勵解決問題的人。</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon takeaway">💡</div>
+      <div class="card-label takeaway">Takeaway</div>
+    </div>
+    <ul>
+      <li>「你怎麼知道？」——這是我們需要更常提出的問題</li>
+      <li>心理安全感 + 流程問責 = 學習文化的基礎</li>
+      <li>壞的過程 + 好的結果 = 運氣，不是成功</li>
+      <li>不要等到太空梭爆炸才開始質疑假設</li>
+      <li>從結果問責轉向流程問責：評估決策品質，而非只看結果</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon quote">💬</div>
+      <div class="card-label quote">金句</div>
+    </div>
+    <div class="quote-block">
+      <p>在學習的文化中，我們不會被這些問題拖垮，這表示我們能帶著較少的懊悔活下去。</p>
+    </div>
+    <div class="quote-block">
+      <p>要求證據是進步的敵人。</p>
+    </div>
+  </div>
+</section>
+<hr class="divider">
+
+<!-- ========== CH11 ========== -->
+<section class="chapter" id="ch11">
+  <div class="chapter-num">Chapter 11</div>
+  <h2>逃離狹窄視野：重新思考我們規劃最完善的職場及人生計畫</h2>
+  <div class="chapter-epigraph">
+    這就是我來到地獄的目的嗎，為了把不同種類的鉗子遞給惡魔？
+    <span class="author">— Jack Handey</span>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon summary">📋</div>
+      <div class="card-label summary">本章摘要</div>
+    </div>
+    <ul>
+      <li>表弟雷恩的故事：從小立志當神經外科醫生，花了 16 年才發現這不是他真正想要的——認同早閉 + 承諾升級的典型案例
+        <details class="src-accordion"><summary>展開原文段落</summary><div class="src-body">
+          <p>雷恩把他對醫學訓練的<span class="hl">承諾升級</span>到十六年。<span class="hl-purple">承諾升級</span>會發生，因為我們把產物合理化，不斷為我們先前的信念自圓其說，以便安撫我們的自尊心，保護我們的形象。</p>
+          <p class="key-sentence">在初期，他深受心理學家所謂的<span class="hl">認同早閉</span>之害。認同早閉是指我們太早確定自我感知，卻沒有足夠的實質審查，然後不願思考替代性的自我。</p>
+        </div></details>
+      </li>
+      <li>「你長大想當什麼？」是最無用的問題——職業是你要做什麼，不是你要當什麼
+        <details class="src-accordion"><summary>展開原文段落</summary><div class="src-body">
+          <p>「我認為這是大人問小孩的問題之中，最無用的一個，」蜜雪兒．歐巴馬寫道。「<span class="hl">你長大想當什麼？彷彿長大是有限的。彷彿到了某個時候，你成為某種身分，然後就到此結束。</span>」</p>
+          <p class="key-sentence">孩子可能最好要明白，<span class="hl-green">職業是你要做什麼，而不是你要當什麼</span>。當他們把工作視為要採取的行動，而不是想宣稱的身分，他們就會變得更願意去探索不同的可能性。</p>
+        </div></details>
+      </li>
+      <li>恆毅力的黑暗面：有時最好的恆毅力是轉身離去
+        <details class="src-accordion"><summary>展開原文段落</summary><div class="src-body">
+          <p>恆毅力是熱情及毅力的組合。然而說到重新思考時，<span class="hl">恆毅力可能會有黑暗面</span>。實驗顯示，具有恆毅力的人更可能會在賭輪盤時不自量力。</p>
+          <p class="key-sentence">研究者甚至表示，抱持恆毅力的登山者更可能在遠征時喪命，因為他們決心不計一切代價也要攻頂。<span class="hl-blue">在英雄的堅持與愚蠢的頑固之間有著細微的差別，有時候，最好的那種恆毅力其實是咬緊牙關，轉身離去。</span></p>
+        </div></details>
+      </li>
+      <li>職涯檢查：每兩年問自己——我達到學習高原了嗎？我的目標改變了嗎？
+        <details class="src-accordion"><summary>展開原文段落</summary><div class="src-body">
+          <p class="key-sentence">我鼓勵他們在行事曆設定提醒，<span class="hl">每兩年提出一些關鍵問題</span>。你是什麼時候訂定你目前追求的志向？你是否在你的角色或職場達到<span class="hl-green">學習高原</span>？回答這些職涯檢查問題是定期啟動重新思考循環的方法。</p>
+          <p>在二十歲時最確定職業計畫的學生，經常是到了三十歲時<span class="hl">最後悔</span>的那一些人。他們在這一路上並未充分地重新思考。</p>
+        </div></details>
+      </li>
+      <li>追求幸福可能是悲劇之源——意義比幸福更持久，行動比環境更重要
+        <details class="src-accordion"><summary>展開原文段落</summary><div class="src-body">
+          <p>心理學者發現，<span class="hl">越重視幸福的人，他們的人生就經常變得越不幸福</span>。甚至有證據顯示，把幸福看得太重要是沮喪的危險因子。</p>
+          <p>在一系列的研究中，改變環境的學生很快就會回歸到他們的基本幸福程度。改變<span class="hl-green">行動</span>的學生能體驗到持續增強的幸福。</p>
+          <p class="key-sentence"><span class="hl-blue">我們的幸福經常取決於我們做些什麼，而不是我們在哪裡。帶給我們意義及歸屬感的是我們的行動，不是環境。</span></p>
+        </div></details>
+      </li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon engineer">🔧</div>
+      <div class="card-label engineer">工程師視角</div>
+    </div>
+    <div class="engineer-text">
+      <p>軟體工程師特別容易陷入「認同早閉」：「我是 backend 工程師」「我是 iOS developer」。這些標籤可能讓你錯過 DevOps、ML、或 product 的可能性。「承諾升級」在技術專案也很常見——已經投入 6 個月的重寫專案，明知方向錯了卻不敢叫停。職涯檢查的工程版：每年問自己 (1) 我這一年學到的最重要的新東西是什麼？(2) 如果現在重新選，我還會選這個技術棧/公司嗎？(3) 我的 <code>learning curve</code> 是在上升還是已經平了？</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon takeaway">💡</div>
+      <div class="card-label takeaway">Takeaway</div>
+    </div>
+    <ul>
+      <li>安排每年兩次的職涯/人生檢查——像看醫生一樣定期體檢</li>
+      <li>熱情是培養出來的，不是發現出來的——透過投入學習和解決問題來培養</li>
+      <li>在 20 歲最確定職涯計畫的人，往往在 30 歲最後悔</li>
+      <li>丟掉十年計畫，只計畫下一步</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon quote">💬</div>
+      <div class="card-label quote">金句</div>
+    </div>
+    <div class="quote-block">
+      <p>你長大想當什麼？彷彿長大是有限的。彷彿到了某個時候，你成為某種身分，然後就到此結束。</p>
+      <span class="q-author">— Michelle Obama</span>
+    </div>
+    <div class="quote-block">
+      <p>為你的人生寫下計畫，就像是在起霧的夜晚開車。你只能看到車頭燈照亮的距離，不過你還是可以就這樣開完整段路。</p>
+    </div>
+  </div>
+</section>
+<hr class="divider">
+
+<!-- ========== 後記 ========== -->
+<section class="chapter" id="epilogue">
+  <div class="chapter-num">後記</div>
+  <h2>帶來影響力的行動</h2>
+  <div class="chapter-epigraph">
+    「我所相信的」是一種過程而非定局。
+    <span class="author">— Emma Goldman</span>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon summary">📋</div>
+      <div class="card-label summary">本章摘要</div>
+    </div>
+    <ul>
+      <li>作者列出 30 條重新思考的實踐建議，涵蓋個人、人際、組織三個層面
+        <details class="src-accordion"><summary>展開原文段落</summary><div class="src-body">
+          <p class="key-sentence"><span class="hl">以科學家的方式思考。</span>當你開始形成意見，抗拒宣揚、起訴或採取政治行動的誘惑。把你浮現的觀點當作預感或假設，拿數據來測試它。</p>
+          <p><span class="hl-green">打造異議網絡，而不只是支持網絡。</span>誰是你思慮最周全的批評者？找出來之後，你要請他們來質疑你的想法。</p>
+        </div></details>
+      </li>
+      <li>羅斯福在經濟大蕭條時期的領導：「國家要求大膽又持續的實驗法」——科學家模式的總統
+        <details class="src-accordion"><summary>展開原文段落</summary><div class="src-body">
+          <p>「這是常識，要採取某種方法，試試看：<span class="hl">假如失敗的話，大方承認吧，然後試另外一種</span>。不過最重要的是，嘗試一些什麼。」</p>
+          <p class="key-sentence">他在演說中最令人難忘的一句是說：「<span class="hl-blue">國家要求大膽又持續的實驗法。</span>」雖然經濟學家依然爭辯哪一項改革帶領這個國家脫離歷史的大蕭條，但羅斯福制定政策的嘗試錯誤法大受歡迎，以至於美國人四度推選他為總統。</p>
+        </div></details>
+      </li>
+      <li>重新思考不需要幾十次更新——超級預測者比一般人只多更新兩次就造成巨大差異
+        <details class="src-accordion"><summary>展開原文段落</summary><div class="src-body">
+          <p class="key-sentence">我見過最相關的數據，是在第三章的超級預測員：<span class="hl">他們針對每個問題的預測平均更新四次，而不是兩次</span>。這顯示了你不需要進行太多的重新思考便能從中獲益，而缺點非常少。</p>
+        </div></details>
+      </li>
+      <li>即使重新思考沒有改變結論，我們離開時也知道自己思考得更周全了
+        <details class="src-accordion"><summary>展開原文段落</summary><div class="src-body">
+          <p class="key-sentence">重新思考不見得總是能改變我們的看法。就像是學生重新思考試題的答案，<span class="hl">甚至當我們決定不要轉變我們的理念或決定時，我們離開時還是知道，我們確實思考得更周全了</span>。</p>
+          <p><span class="hl-green">我們都有能力重新思考，只不過我們不夠頻繁地使用它，因為我們像科學家那樣思考的頻率不足。</span></p>
+        </div></details>
+      </li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon takeaway">💡</div>
+      <div class="card-label takeaway">Takeaway — 工程師最值得實踐的 10 條</div>
+    </div>
+    <ul>
+      <li><strong>1.</strong> 以科學家的方式思考——把觀點當假設，用數據測試</li>
+      <li><strong>2.</strong> 以價值而非看法定義身分——你是「追求卓越的工程師」而非「React 開發者」</li>
+      <li><strong>3.</strong> 打造異議網絡——找那些願意挑戰你設計的 reviewer</li>
+      <li><strong>4.</strong> 別逃避建設性衝突——把爭論框架為「討論」</li>
+      <li><strong>5.</strong> 練習說服聆聽——提高問題與陳述的比例</li>
+      <li><strong>6.</strong> 質疑「如何」而非「為何」——這能減少防備心</li>
+      <li><strong>7.</strong> 放棄最佳典範——持續尋找更好的典範</li>
+      <li><strong>8.</strong> 建立心理安全感——從領導者示範謙遜開始</li>
+      <li><strong>9.</strong> 擁有重新思考計分卡——紀錄過程品質，不只看結果</li>
+      <li><strong>10.</strong> 安排職涯/人生檢查——每年兩次</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon quote">💬</div>
+      <div class="card-label quote">金句</div>
+    </div>
+    <div class="quote-block">
+      <p>我們都有能力重新思考，只不過我們不夠頻繁地使用它，因為我們像科學家那樣思考的頻率不足。</p>
+    </div>
+    <div class="quote-block">
+      <p>假如你不頻繁改變心意，你的想法就會常常出錯。</p>
+      <span class="q-author">— Jeff Bezos</span>
+    </div>
+  </div>
+</section>
+<hr class="divider">
+
+<!-- ========== 讀書會討論問題 ========== -->
+<section class="footer-section" id="discussion">
+  <h2>讀書會討論問題</h2>
+  <ul class="discussion-list">
+    <li>你在工作中最常進入哪種心智模式——傳教士、檢察官、政治人物還是科學家？能舉一個具體的例子嗎？</li>
+    <li>回想一次你「跟著計畫走」而不是重新思考的經歷。如果可以重來，你會在哪個時間點做出不同的決定？</li>
+    <li>你的團隊有異議網絡嗎？誰是你最信任的「思慮周全的批評者」？你如何讓他們知道你歡迎異議？</li>
+    <li>分享一次你發現自己的技術判斷是錯的經歷。你當時的感受是什麼？你從中學到了什麼？</li>
+    <li>你團隊的文化更接近「績效文化」還是「學習文化」？有什麼具體的做法可以推動學習文化？</li>
+    <li>你有沒有過「承諾升級」的經驗——明知專案方向不對，卻因為已經投入太多而不敢叫停？</li>
+    <li>「你怎麼知道？」這個問題在你的團隊中容易問出口嗎？什麼阻礙了這種提問？</li>
+    <li>如果你要做一次職涯檢查，你現在的學習曲線是上升還是平的？你在目前的角色中還能學到什麼？</li>
+    <li>書中哪個故事/概念最觸動你？你打算如何把它應用在工作或生活中？</li>
+    <li>假如你能寫一封信給「剛入行的自己」，你會分享哪些「但願早知道」的事？</li>
+  </ul>
+</section>
+
+<div style="max-width:var(--max-w);margin:48px auto;text-align:center;color:var(--text-muted);font-size:13px;padding-bottom:40px;">
+  Made for Software Engineers Book Club &middot; 逆思維 Think Again by Adam Grant
+</div>
+
+</div><!-- end .main -->
+
+<script>
+// Scroll spy for sidebar navigation
+const sections = document.querySelectorAll('.chapter, .footer-section');
+const navLinks = document.querySelectorAll('.nav-link');
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      navLinks.forEach(link => link.classList.remove('active'));
+      const id = entry.target.id;
+      const activeLink = document.querySelector(`.nav-link[href="#${id}"]`);
+      if (activeLink) activeLink.classList.add('active');
+    }
+  });
+}, { rootMargin: '-20% 0px -60% 0px' });
+
+sections.forEach(section => { if(section.id) observer.observe(section); });
+
+// Close sidebar on link click (mobile)
+navLinks.forEach(link => {
+  link.addEventListener('click', () => {
+    if (window.innerWidth <= 900) {
+      document.querySelector('.sidebar').classList.remove('open');
+    }
+  });
+});
+
+// Full text toggle
+document.querySelectorAll('.full-text-toggle').forEach(btn => {
+  btn.addEventListener('click', () => {
+    btn.classList.toggle('open');
+    const content = btn.nextElementSibling;
+    content.classList.toggle('show');
+  });
+});
+</script>
+</body>
+</html>
